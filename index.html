@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Headphone Shop</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f3f4f6, #ffffff);
+    }
+
+    /* Header */
+    header {
+      background: #111827;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .cart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: white;
+      position: relative;
+    }
+
+    .cart-btn span {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    /* Slideshow */
+.slideshow {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .slides {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s ease-in-out;
+  }
+
+  .slides img {
+    width: 100%;
+    flex-shrink: 0;  /* prevents shrinking */
+    height: 400px;
+    object-fit: contain;
+
+  }
+
+    .slideshow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 50%;
+    }
+
+    .prev {
+      left: 20px;
+    }
+    .next {
+      right: 20px;
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background-color: #f9f9f9;
+      padding: 10px;
+    }
+
+    .info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .info h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .info p {
+      margin: 5px 0;
+      color: #444;
+      font-weight: bold;
+    }
+
+    .details {
+      font-size: 14px;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .info button {
+      background: #111827;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.3s;
+    }
+
+    .info button:hover {
+      background: #374151;
+    }
+
+    /* Cart sidebar */
+    .cart {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 350px;
+      height: 100%;
+      background: #fff;
+      box-shadow: -4px 0 12px rgba(0,0,0,0.15);
+      transition: right 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart.active {
+      right: 0;
+    }
+
+    .cart-header {
+      background: #111827;
+      color: white;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-items {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .cart-items div {
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .cart-footer {
+      padding: 15px;
+      border-top: 1px solid #ddd;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    footer {
+    background: #111827;
+    color: white;
+    padding: 30px 20px;
+    margin-top: 40px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+
+  .footer-section {
+    margin: 15px;
+    min-width: 200px;
+  }
+
+  .footer-section h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .footer-section p, 
+  .footer-section a {
+    font-size: 14px;
+    color: #ddd;
+    text-decoration: none;
+  }
+
+  .footer-section a:hover {
+    color: #10b981; /* green hover */
+  }
+
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #aaa;
+  }
+  
+    .checkout-btn:hover {
+      background: #059669;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎧 Headphone Shop</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Contact</a>
+      <a href="#">Support</a>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+  <div class="slides" id="slides">
+    <img src="Sony-WH1000XM5-review.jpg" alt="Sony WH-1000XM5">
+    <img src="apple_mgyh3am_a_airpods_max_space_gray_1610233.jpg" alt="AirPods Max">
+    <img src="beats-studio-pro.webp" alt="Beats Studio Pro">
+  </div>
+  <button class="slideshow-btn prev" onclick="prevSlide()">❮</button>
+  <button class="slideshow-btn next" onclick="nextSlide()">❯</button>
+</div>
+
+  <!-- Product List -->
+  <section class="products" id="product-list"></section>
+
+  <!-- Cart Sidebar -->
+  <div class="cart" id="cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button onclick="toggleCart()">✖</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+      <button class="checkout-btn">Proceed to Payment</button>
+    </div>
+  </div>
+
+  <footer>
+  <div class="footer-container">
+    <div class="footer-section">
+      <h3>Contact Us</h3>
+      <p>Email: support@headphoneshop.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Support</h3>
+      <p><a href="#">Help Center</a></p>
+      <p><a href="#">Returns & Refunds</a></p>
+      <p><a href="#">Warranty Info</a></p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <p>
+        <a href="#">Instagram</a> | 
+        <a href="#">Facebook</a> | 
+        <a href="#">Twitter</a>
+      </p>
+    </div>
+  </div>
+  <p class="footer-bottom">© 2025 Headphone Shop. All rights reserved.</p>
+</footer>
+
+  <script>
+    /* Products */
+    const products = [
+      { id: 1, name: "Sony WH-1000XM5", price: 349, img: "Sony-WH1000XM5-review.jpg", details: "Industry-leading noise cancellation, 30-hour battery life." },
+      { id: 2, name: "Bose QC45", price: 329, img: "bose_866724_0100_quietcomfort_45_noise_canceling_wireless_1661261.jpg", details: "Comfortable fit, balanced sound, 24-hour battery." },
+      { id: 3, name: "AirPods Max", price: 549, img: "apple_mgyh3am_a_airpods_max_space_gray_1610233.jpg", details: "Spatial audio, premium design, seamless Apple integration." },
+      { id: 4, name: "JBL Tune 760NC", price: 129, img: "jbl_jblt760ncwhtam_tune_760nc_noise_canceling_wireless_1640764.jpg", details: "Lightweight, powerful bass, 50-hour playtime." },
+      { id: 5, name: "Sennheiser Momentum 4", price: 399, img: "sennheiser-momentum-4-wireless-anc-headphones.jpg", details: "High-resolution sound, 60-hour battery life." },
+      { id: 6, name: "Beats Studio Pro", price: 349, img: "beats-studio-pro.webp", details: "Powerful bass, spatial audio, comfortable design." },
+      { id: 7, name: "AKG N700NC", price: 299, img: "71fhdVDtt-L._AC_SL1500_.jpg", details: "Adaptive noise canceling, studio-quality sound." },
+      { id: 8, name: "Skullcandy Crusher Evo", price: 199, img: "skullcandy.webp", details: "Adjustable sensory bass, 40-hour battery life." },
+      { id: 9, name: "Marshall Monitor II", price: 319, img: "monitor-ii-anc-front-desktop.jpeg", details: "Iconic design, custom-tuned drivers, ANC." },
+      { id: 10, name: "Philips PH805", price: 179, img: "Phiips-PH805-intro.jpg", details: "Lightweight, touch controls, Hi-Res audio." },
+      { id: 11, name: "Shure AONIC 50", price: 379, img: "shure headphone.jpg", details: "Studio-quality sound, premium build, 20-hour battery." },
+      { id: 12, name: "Bang & Olufsen H95", price: 899, img: "bang.jpg", details: "Luxury design, adaptive ANC, 38-hour battery life." },
+    ];
+
+    const productList = document.getElementById("product-list");
+    const cartItems = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("total");
+    const cartCount = document.getElementById("cart-count");
+    let cart = [];
+
+    products.forEach(prod => {
+      const div = document.createElement("div");
+      div.classList.add("product");
+      div.innerHTML = `
+        <img src="${prod.img}" alt="${prod.name}">
+        <div class="info">
+          <h3>${prod.name}</h3>
+          <p>$${prod.price}</p>
+          <p class="details">${prod.details}</p>
+          <button onclick="addToCart(${prod.id})">Add to Cart</button>
+        </div>
+      `;
+      productList.appendChild(div);
+    });
+
+    function toggleCart() {
+      document.getElementById("cart").classList.toggle("active");
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      renderCart();
+    }
+
+    function renderCart() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        cartItems.innerHTML += `<div>${item.name} - $${item.price}</div>`;
+      });
+      totalDisplay.textContent = total;
+      cartCount.textContent = cart.length;
+    }
+
+    /* Slideshow Logic */
+    let slideIndex = 0;
+  const slides = document.getElementById("slides");
+  const totalSlides = slides.children.length;
+
+  function showSlide(index) {
+    slideIndex = (index + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(${-slideIndex * 100}%)`;
+  }
+
+  function nextSlide() {
+    showSlide(slideIndex + 1);
+  }
+
+  function prevSlide() {
+    showSlide(slideIndex - 1);
+  }
+
+  // Auto slideshow
+  setInterval(nextSlide, 4000);
+  </script>
+</body>
+</html>
